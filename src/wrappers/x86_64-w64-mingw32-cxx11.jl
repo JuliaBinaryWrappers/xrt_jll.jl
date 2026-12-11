@@ -4,13 +4,13 @@ export libxdp_core, libxilinxopencl, libxrt_core, libxrt_coreutil, libxrtxx, xbm
 using ocl_icd_jll
 using rapidjson_jll
 JLLWrappers.@generate_wrapper_header("xrt")
-JLLWrappers.@declare_library_product(libxdp_core, "libxdp_core.dll")
+JLLWrappers.@declare_library_product(libxrt_coreutil, "libxrt_coreutil.dll")
 JLLWrappers.@declare_library_product(libxilinxopencl, "libxilinxopencl.dll")
 JLLWrappers.@declare_library_product(libxrt_core, "libxrt_core.dll")
-JLLWrappers.@declare_library_product(libxrt_coreutil, "libxrt_coreutil.dll")
+JLLWrappers.@declare_library_product(libxdp_core, "libxdp_core.dll")
 JLLWrappers.@declare_library_product(libxrtxx, "libxrt++.dll")
-JLLWrappers.@declare_executable_product(xbmgmt)
 JLLWrappers.@declare_executable_product(xclbinutil)
+JLLWrappers.@declare_executable_product(xbmgmt)
 JLLWrappers.@declare_executable_product(xrt_capture)
 JLLWrappers.@declare_executable_product(xrt_replay)
 JLLWrappers.@declare_executable_product(xrt_runner)
@@ -18,8 +18,8 @@ JLLWrappers.@declare_executable_product(xrt_smi)
 function __init__()
     JLLWrappers.@generate_init_header(ocl_icd_jll, rapidjson_jll)
     JLLWrappers.@init_library_product(
-        libxdp_core,
-        "bin\\libxdp_core.dll",
+        libxrt_coreutil,
+        "bin\\libxrt_coreutil.dll",
         RTLD_LAZY | RTLD_DEEPBIND,
     )
 
@@ -36,8 +36,8 @@ function __init__()
     )
 
     JLLWrappers.@init_library_product(
-        libxrt_coreutil,
-        "bin\\libxrt_coreutil.dll",
+        libxdp_core,
+        "bin\\libxdp_core.dll",
         RTLD_LAZY | RTLD_DEEPBIND,
     )
 
@@ -48,13 +48,13 @@ function __init__()
     )
 
     JLLWrappers.@init_executable_product(
-        xbmgmt,
-        "bin\\unwrapped\\xbmgmt.exe",
+        xclbinutil,
+        "bin\\unwrapped\\xclbinutil.exe",
     )
 
     JLLWrappers.@init_executable_product(
-        xclbinutil,
-        "bin\\unwrapped\\xclbinutil.exe",
+        xbmgmt,
+        "bin\\unwrapped\\xbmgmt.exe",
     )
 
     JLLWrappers.@init_executable_product(

@@ -13,13 +13,13 @@ using protobuf_c_jll
 using systemd_jll
 using systemtap_jll
 JLLWrappers.@generate_wrapper_header("xrt")
-JLLWrappers.@declare_library_product(libxdp_core, "libxdp_core.so.2")
+JLLWrappers.@declare_library_product(libxrt_coreutil, "libxrt_coreutil.so.2")
 JLLWrappers.@declare_library_product(libxilinxopencl, "libxilinxopencl.so.2")
 JLLWrappers.@declare_library_product(libxrt_core, "libxrt_core.so.2")
-JLLWrappers.@declare_library_product(libxrt_coreutil, "libxrt_coreutil.so.2")
+JLLWrappers.@declare_library_product(libxdp_core, "libxdp_core.so.2")
 JLLWrappers.@declare_library_product(libxrtxx, "libxrt++.so.2")
-JLLWrappers.@declare_executable_product(xbmgmt)
 JLLWrappers.@declare_executable_product(xclbinutil)
+JLLWrappers.@declare_executable_product(xbmgmt)
 JLLWrappers.@declare_executable_product(xrt_capture)
 JLLWrappers.@declare_executable_product(xrt_replay)
 JLLWrappers.@declare_executable_product(xrt_runner)
@@ -27,8 +27,8 @@ JLLWrappers.@declare_executable_product(xrt_smi)
 function __init__()
     JLLWrappers.@generate_init_header(ocl_icd_jll, rapidjson_jll, LibCURL_jll, libdrm_jll, Libuuid_jll, LibYAML_jll, Ncurses_jll, OpenSSL_jll, protobuf_c_jll, systemd_jll, systemtap_jll)
     JLLWrappers.@init_library_product(
-        libxdp_core,
-        "lib/libxdp_core.so.2",
+        libxrt_coreutil,
+        "lib/libxrt_coreutil.so",
         RTLD_LAZY | RTLD_DEEPBIND,
     )
 
@@ -45,8 +45,8 @@ function __init__()
     )
 
     JLLWrappers.@init_library_product(
-        libxrt_coreutil,
-        "lib/libxrt_coreutil.so",
+        libxdp_core,
+        "lib/libxdp_core.so.2",
         RTLD_LAZY | RTLD_DEEPBIND,
     )
 
@@ -57,13 +57,13 @@ function __init__()
     )
 
     JLLWrappers.@init_executable_product(
-        xbmgmt,
-        "bin/xbmgmt",
+        xclbinutil,
+        "bin/xclbinutil",
     )
 
     JLLWrappers.@init_executable_product(
-        xclbinutil,
-        "bin/xclbinutil",
+        xbmgmt,
+        "bin/xbmgmt",
     )
 
     JLLWrappers.@init_executable_product(

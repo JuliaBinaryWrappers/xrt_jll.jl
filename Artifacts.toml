@@ -1,19 +1,19 @@
 [[xrt]]
 arch = "x86_64"
 cxxstring_abi = "cxx11"
-git-tree-sha1 = "0f9c62de8f06fcd6d76518d951b54fb3ba784a90"
+git-tree-sha1 = "070fe9297055c4800d5235bf5fe4b74f42dc39e0"
 libc = "glibc"
 os = "linux"
 
     [[xrt.download]]
-    sha256 = "989e6c8926de1222e2630dc0c476846d68a60362a8a26466c793d65605aabf43"
-    url = "https://github.com/JuliaBinaryWrappers/xrt_jll.jl/releases/download/xrt-v2.26.0+1/xrt.v2.26.0.x86_64-linux-gnu-cxx11.tar.gz"
+    sha256 = "ced90780b1b23bd388361654ae59b5b21524b7f5a84f5a7c50e9fab5c8f8edee"
+    url = "https://github.com/JuliaBinaryWrappers/xrt_jll.jl/releases/download/xrt-v2.28.0+0/xrt.v2.28.0.x86_64-linux-gnu-cxx11.tar.gz"
 [[xrt]]
 arch = "x86_64"
 cxxstring_abi = "cxx11"
-git-tree-sha1 = "a778f7f3e36bad218b6c4e788f015b775b9189a4"
+git-tree-sha1 = "3638438a749e753d4f86224deaf14a439f5f442a"
 os = "windows"
 
     [[xrt.download]]
-    sha256 = "6b3d7a853b8267fc144b64798161f68113793cbb6a961df1db2e47a698b488ba"
-    url = "https://github.com/JuliaBinaryWrappers/xrt_jll.jl/releases/download/xrt-v2.26.0+1/xrt.v2.26.0.x86_64-w64-mingw32-cxx11.tar.gz"
+    sha256 = "fb690d149c3824cc3976fb2e368e85358788b239db2d929861c9f170de645c9a"
+    url = "https://github.com/JuliaBinaryWrappers/xrt_jll.jl/releases/download/xrt-v2.28.0+0/xrt.v2.28.0.x86_64-w64-mingw32-cxx11.tar.gz"
